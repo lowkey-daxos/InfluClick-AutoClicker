@@ -131,9 +131,3 @@ InfluClick is a desktop automation tool, not a game cheat or an anti-cheat bypas
 Do not use it in online games or services whose terms forbid automation; you are
 solely responsible for how you use it and for any consequences. InfluClick is not
 affiliated with Microsoft or any other third party.
-
-## Trademarks
-
-Product names and process names are used only to identify the software they belong
-to. All trademarks are the property of their respective owners. InfluClick is not
-affiliated with, endorsed by, or sponsored by any of them.
