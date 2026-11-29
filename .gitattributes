@@ -1,6 +1,0 @@
-* text=auto
-*.bat text eol=crlf
-*.cmd text eol=crlf
-*.rc text eol=crlf
-*.manifest text eol=crlf
-*.ico binary
