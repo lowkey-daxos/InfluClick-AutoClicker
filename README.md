@@ -1,6 +1,6 @@
 # InfluClick
 
-A fast auto clicker for Windows 10/11. Set 1-1000 clicks per second, pick the mouse
+A `fast auto clicker` for Windows 10/11. Set 1-1000 clicks per second, pick the mouse
 button, and start or stop from anywhere with a hotkey. One portable exe, no installer
 and no driver.
 
