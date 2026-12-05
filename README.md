@@ -4,8 +4,6 @@ A fast auto clicker for Windows 10/11. Set 1-1000 clicks per second, pick the mo
 button, and start or stop from anywhere with a hotkey. One portable exe, no installer
 and no driver.
 
-**Website:** https://lowkey-daxos.github.io/InfluClick-AutoClicker/
-
 **Download:** [latest release](https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest) · **Benchmarks:** [100 CPS](docs/100-cps.png) · [1000 CPS](docs/1000-cps.png)
 
 <img src="docs/app.png" alt="InfluClick main window" width="400">
