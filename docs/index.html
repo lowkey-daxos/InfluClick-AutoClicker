@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfluClick — fast auto clicker for Windows 10/11</title>
+  <meta name="description" content="InfluClick is a portable auto clicker for Windows 10/11. Up to 1000 CPS, adjustable jitter, a global hotkey and a live CPS graph. One exe, no installer.">
+  <link rel="canonical" href="https://lowkey-daxos.github.io/InfluClick-AutoClicker/">
+  <meta name="theme-color" content="#070a14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="InfluClick — fast auto clicker for Windows">
+  <meta property="og:description" content="Up to 1000 CPS, adjustable jitter and a global hotkey. One portable exe, no installer and no driver.">
+  <meta property="og:url" content="https://lowkey-daxos.github.io/InfluClick-AutoClicker/">
+  <meta property="og:image" content="https://lowkey-daxos.github.io/InfluClick-AutoClicker/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="InfluClick home">
+        <img src="icon.png" alt="" width="34" height="34">
+        <span>InfluClick</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#build">Build</a>
+      </nav>
+      <a class="github-btn" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Windows 10/11 · Portable · Free</p>
+        <h1>A fast auto clicker<br><span>that keeps up.</span></h1>
+        <p class="lead">
+          Up to 1000 clicks per second, adjustable jitter and a global hotkey.
+          One small exe — no installer, no driver and no DLL injection.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest">
+            Download for Windows
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+          </a>
+          <a class="btn ghost" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">View on GitHub</a>
+        </div>
+        <ul class="quick-facts">
+          <li>1–1000 CPS</li>
+          <li>Adjustable jitter</li>
+          <li>F6 hotkey</li>
+          <li>No installer</li>
+        </ul>
+      </div>
+      <div class="hero-shot">
+        <img src="app.png" alt="InfluClick main window with speed, mouse button, jitter and hotkey controls" width="540" height="620">
+      </div>
+    </section>
+
+    <section id="features" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2>Small tool, serious control.</h2>
+        <p>Everything you need to click fast without babysitting it.</p>
+      </div>
+      <div class="grid features">
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>
+          </span>
+          <h3>1–1000 CPS</h3>
+          <p>A high-resolution timer, real <code>SendInput</code> events and a short spin-wait, because <code>Sleep()</code> is not precise enough at high rates.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/></svg>
+          </span>
+          <h3>Jitter that feels human</h3>
+          <p>1–50% timing variation with gaussian noise and a slow drift, so the intervals vary instead of repeating a fixed delay.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h.01M7 17h6"/></svg>
+          </span>
+          <h3>Global hotkey</h3>
+          <p><kbd>F6</kbd> starts and stops it from anywhere. Rebind it to almost any key in the app.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V4m0 16h18"/><path d="m6 15 4-5 4 3 5-7"/></svg>
+          </span>
+          <h3>Live feedback</h3>
+          <p>Current CPS and a rolling graph, so you can see what the clicker is actually doing.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7 16 2-7 7-2-16-7Z"/><path d="M4 20 11 13"/></svg>
+          </span>
+          <h3>Doesn't click itself</h3>
+          <p>Moving the mouse over the InfluClick window pauses the clicker, so it will not press its own buttons.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"/><path d="m3.3 7 7.7 4.4a2 2 0 0 0 2 0L20.7 7M12 22V12"/></svg>
+          </span>
+          <h3>Truly portable</h3>
+          <p>One static exe. No installer, no driver, no DLL injection and no network code. It runs from a USB stick.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="section wrap">
+      <div class="download-panel">
+        <div>
+          <p class="eyebrow">Download</p>
+          <h2>One exe. Nothing to install.</h2>
+          <p class="panel-text">
+            Grab the latest release, unzip it anywhere and run <code>InfluClick.exe</code>.
+            The exe is unsigned, so Windows SmartScreen may ask first.
+          </p>
+          <a class="btn primary" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest">
+            Get the latest release
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+          </a>
+          <p class="note">Free and open source under the MIT license. No account, no telemetry.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div><h3>Download the zip</h3><p><code>InfluClick-&lt;version&gt;-win64.zip</code> from GitHub Releases.</p></div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div><h3>Unzip it anywhere</h3><p>Desktop, Downloads or a USB stick. There is no setup.</p></div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div><h3>Run the exe</h3><p>Double-click <code>InfluClick.exe</code> and press <kbd>START</kbd>.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="requirements">
+        <div><strong>Windows 10/11</strong><span>64-bit</span></div>
+        <div><strong>~800 KB</strong><span>single exe</span></div>
+        <div><strong>No runtime</strong><span>no VC++ redist</span></div>
+        <div><strong>No network</strong><span>no telemetry</span></div>
+      </div>
+
+      <p class="callout">
+        <strong>SmartScreen:</strong> the exe is not code-signed, so Windows may show a warning.
+        Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+      </p>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">How to use it</p>
+        <h2>Four steps and you are clicking.</h2>
+      </div>
+      <div class="grid steps-grid">
+        <article>
+          <span class="num">01</span>
+          <h3>Set the speed</h3>
+          <p>Use the slider, type a number, or pick a preset from 10 to 1000 CPS.</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3>Pick a button</h3>
+          <p>Left or right mouse button. The target app never knows the difference.</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3>Start it</h3>
+          <p>Press <strong>START</strong> or the hotkey from anywhere.</p>
+        </article>
+        <article>
+          <span class="num">04</span>
+          <h3>Move the mouse</h3>
+          <p>Point it where you want to click. Moving over InfluClick pauses it.</p>
+        </article>
+      </div>
+      <div class="hotkey-bar">
+        <kbd>F6</kbd>
+        <span>starts and stops the clicker. You can rebind it in the app.</span>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">Benchmarks</p>
+        <h2>Fast on a real machine.</h2>
+        <p>Measured with an external CPS test. Real numbers depend on your CPU, the foreground app and how it handles synthetic input.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="100-cps.png" alt="External CPS test showing 100 clicks per second" width="1360" height="859">
+          <figcaption>100 CPS</figcaption>
+        </figure>
+        <figure>
+          <img src="1000-cps.png" alt="External CPS test showing 1000 clicks per second" width="1351" height="867">
+          <figcaption>1000 CPS</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="build" class="section wrap">
+      <div class="build-grid">
+        <div>
+          <p class="eyebrow">Build from source</p>
+          <h2>Two commands, no setup.</h2>
+          <p class="panel-text">
+            You need Visual Studio 2022+ with the <em>Desktop development with C++</em> workload,
+            or MinGW-w64. <code>build.bat</code> downloads Dear ImGui on the first run, and offers
+            a portable MinGW-w64 if no compiler is found.
+          </p>
+          <p class="panel-text">
+            The result is a static <code>InfluClick.exe</code> in the project folder.
+          </p>
+          <a class="btn ghost" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/blob/main/README.md">Read the README</a>
+        </div>
+        <div class="code-card">
+          <div class="code-head" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <em>cmd</em>
+          </div>
+          <pre><code>git clone https://github.com/lowkey-daxos/InfluClick-AutoClicker.git
+cd InfluClick-AutoClicker
+build.bat</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="legal">
+        <p class="eyebrow">Before you use it</p>
+        <h2>Not a game cheat.</h2>
+        <p>
+          InfluClick is a general desktop automation tool. Anti-cheat systems can detect or block
+          synthetic input, and using an auto clicker in an online game can get you banned.
+          Keep it for desktop automation where automation is allowed.
+        </p>
+        <p>
+          Some apps ignore or filter <code>SendInput</code> events, so they may not respond.
+          The real CPS depends on the CPU, timer resolution and the target app.
+        </p>
+        <p class="fine">
+          Provided as is, without warranty. InfluClick is not affiliated with Microsoft or any other third party.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand brand-small">
+        <img src="icon.png" alt="" width="26" height="26">
+        <span>InfluClick</span>
+      </div>
+      <p>MIT licensed · made by <a href="https://github.com/lowkey-daxos">lowkey-daxos</a></p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">GitHub</a>
+        <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases">Releases</a>
+        <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/blob/main/README.md">README</a>
+        <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/blob/main/SECURITY.md">Security</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
