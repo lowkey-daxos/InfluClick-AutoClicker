@@ -192,6 +192,7 @@ h1 {
 }
 
 .shot {
+  max-width: 660px;
   margin: 0 0 78px;
 }
 
