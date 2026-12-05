@@ -6,7 +6,7 @@ and no driver.
 
 **Download:** [latest release](https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest) · **Benchmarks:** [100 CPS](docs/100-cps.png) · [1000 CPS](docs/1000-cps.png)
 
-![InfluClick](docs/screenshot.png)
+<img src="docs/app.png" alt="InfluClick main window" width="400">
 
 ## What it does
 
