@@ -23,7 +23,7 @@ and no driver.
 
 ## Download
 
-Grab `InfluClick-2.0.0-win64.zip` from the [latest release](https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest),
+Grab `InfluClick-<version>-win64.zip` from the [latest release](https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest),
 unzip it anywhere and run `InfluClick.exe`. The exe is unsigned, so Windows SmartScreen
 may ask first: **More info → Run anyway**.
 
@@ -54,9 +54,9 @@ cmake --build build
 ```
 
 Push a tag like `v2.0.0` and CI builds the exe and publishes
-`InfluClick-2.0.0-win64.zip` with the license, readme, notices and a SHA256 checksum.
-Make the same zip locally with `./scripts/package-release.ps1 -Version 2.0.0` after a
-build.
+`InfluClick-<version>-win64.zip` with the license, readme, notices and a SHA256
+checksum. Make the same zip locally with `./scripts/package-release.ps1 -Version 2.0.0`
+after a build.
 
 ## Files
 
