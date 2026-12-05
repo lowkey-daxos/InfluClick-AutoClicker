@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfluClick — portable auto clicker for Windows</title>
+  <meta name="description" content="A portable auto clicker for Windows 10/11. 1–1000 CPS, adjustable jitter, a global hotkey and a live CPS graph. One exe, no installer.">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M18 3 8 18h7l-1 11 10-15h-7l1-11Z' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="./">influclick <span>v2.0.0</span></a>
+      <nav aria-label="Main">
+        <a href="#features">features</a>
+        <a href="#start">how to use</a>
+        <a href="#benchmarks">benchmarks</a>
+        <a href="#build">build</a>
+        <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">github</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">windows 10 / 11</p>
+      <h1>a fast auto clicker<br>for windows.</h1>
+      <p class="lead">
+        set 1–1000 clicks per second, pick the mouse button, and start or stop from
+        anywhere with a hotkey. one portable exe, no installer and no driver.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">open on github</a>
+        <a class="button quiet" href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest">latest release</a>
+      </div>
+      <p class="fine">free · mit licence · no account, no telemetry, no network code</p>
+    </section>
+
+    <figure class="shot">
+      <img src="screenshot-large.png" alt="InfluClick main window with speed, mouse button, jitter and hotkey controls" width="940" height="1069">
+      <figcaption>the main window. the clicker pauses while the mouse is over it.</figcaption>
+    </figure>
+
+    <section id="features">
+      <h2>what it does</h2>
+      <div class="grid">
+        <div>
+          <h3>1–1000 cps</h3>
+          <p>a high-resolution timer, real <code>SendInput</code> events and a short spin-wait. <code>Sleep()</code> is not precise enough at high rates.</p>
+        </div>
+        <div>
+          <h3>timing variation</h3>
+          <p>optional 1–50% gaussian jitter plus a slow sine drift, so the intervals are not all identical. turn it off for a fixed delay.</p>
+        </div>
+        <div>
+          <h3>global hotkey</h3>
+          <p><kbd>F6</kbd> starts and stops it from anywhere. you can rebind it to almost any key.</p>
+        </div>
+        <div>
+          <h3>live feedback</h3>
+          <p>current cps and a rolling graph, so you can see what the clicker is actually doing.</p>
+        </div>
+        <div>
+          <h3>doesn't click itself</h3>
+          <p>moving the mouse over the window pauses the clicker, so it will not press its own buttons.</p>
+        </div>
+        <div>
+          <h3>portable</h3>
+          <p>one static exe. no installer, no driver, no dll injection and no network code. it runs from a usb stick.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>how to use it</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>get the zip.</strong>
+            download <code>InfluClick-&lt;version&gt;-win64.zip</code> from
+            <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases">releases</a>.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>unzip it anywhere.</strong>
+            desktop, downloads or a usb stick. there is no setup.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>run the exe.</strong>
+            double-click <code>InfluClick.exe</code>. windows may show smartscreen because
+            the exe is unsigned: <em>more info → run anyway</em>.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>set the speed and press start.</strong>
+            pick left or right, leave jitter on or set it to 1%, then move the mouse where
+            you want to click.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="benchmarks">
+      <h2>benchmarks</h2>
+      <p>measured with an external cps test. real numbers depend on the cpu, the foreground app and how it handles synthetic input.</p>
+      <div class="shots">
+        <figure>
+          <img src="100-cps.png" alt="External CPS test showing 100 clicks per second" width="1360" height="859">
+          <figcaption>100 cps</figcaption>
+        </figure>
+        <figure>
+          <img src="1000-cps.png" alt="External CPS test showing 1000 clicks per second" width="1351" height="867">
+          <figcaption>1000 cps</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="build">
+      <h2>build from source</h2>
+      <p>
+        visual studio 2022+ with the <em>desktop development with c++</em> workload, or
+        mingw-w64. the first build downloads dear imgui 1.91.9; if no compiler is found,
+        <code>build.bat</code> offers a portable mingw-w64.
+      </p>
+      <pre><code>git clone https://github.com/lowkey-daxos/InfluClick-AutoClicker.git
+cd InfluClick-AutoClicker
+build.bat</code></pre>
+      <p>the result is a static <code>InfluClick.exe</code> in the project folder. optional cmake build:</p>
+      <pre><code>cmake -S . -B build -G Ninja
+cmake --build build</code></pre>
+    </section>
+
+    <section id="legal" class="note">
+      <h2>before you use it</h2>
+      <p>
+        <strong>not a game cheat.</strong> anti-cheat systems can detect or block synthetic
+        input, and using an auto clicker in an online game can get you banned. keep it for
+        desktop automation where it is allowed.
+      </p>
+      <p>
+        some apps ignore or filter <code>SendInput</code>, so they may not respond. the real
+        cps depends on the cpu, timer resolution and the target app.
+      </p>
+      <p class="fine">provided as is, without warranty. not affiliated with microsoft or any other third party.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>influclick · mit licence · made by <a href="https://github.com/lowkey-daxos">lowkey-daxos</a></p>
+    <p>no cookies, no analytics, no external fonts. <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">source</a></p>
+  </footer>
+</body>
+</html>
