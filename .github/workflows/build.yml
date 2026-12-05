@@ -1,0 +1,34 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: cmd
+        run: build.bat nopause
+
+      - name: Assemble release zip
+        shell: pwsh
+        run: ./scripts/package-release.ps1 -Version 0.0.0-ci
+
+      - name: Upload executable and zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: InfluClick
+          path: |
+            InfluClick.exe
+            dist/InfluClick-*-win64.zip
+          if-no-files-found: error

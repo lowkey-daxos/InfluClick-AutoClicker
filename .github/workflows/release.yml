@@ -1,0 +1,36 @@
+name: release
+
+# Push a tag like v2.0.0 and this builds the exe and publishes the zip that
+# belongs with a release: InfluClick.exe, license, readme, notices and checksum.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: cmd
+        run: build.bat nopause
+
+      - name: Assemble release zip
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          ./scripts/package-release.ps1 -Version $v
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/InfluClick-*-win64.zip
+            build/Release/InfluClick.exe
+          fail_on_unmatched_files: true
+          generate_release_notes: true
