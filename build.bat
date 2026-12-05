@@ -10,6 +10,12 @@ set "NAME=InfluClick"
 set "OUTDIR=build\Release"
 set "EXE=%OUTDIR%\%NAME%.exe"
 set "IMVER=1.91.9"
+rem SHA256 of the ImGui %IMVER% source zip from GitHub
+set "IMGSHA=3FE9E93066E37C630CBBADA821A45812CD86DF0F21A476CF74C925E1B649878D"
+rem pinned winlibs release; update tag, zip name and hash together
+set "MINGW_TAG=16.2.0posix-23.1.3-14.0.0-ucrt-r3"
+set "MINGW_ZIP=winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip"
+set "MINGW_SHA=3C69305081E4A647144339A936244FCF7D3D9E558319E1AD7BE2CD2886D4B6A1"
 set "NOPAUSE=0"
 if /i "%~1"=="nopause" set "NOPAUSE=1"
 
@@ -105,7 +111,7 @@ goto :fail_nomsg
 
 :get_imgui
 echo Downloading Dear ImGui %IMVER% from GitHub...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $z=Join-Path $env:TEMP 'imgui_dl.zip'; Invoke-WebRequest -UseBasicParsing 'https://github.com/ocornut/imgui/archive/refs/tags/v%IMVER%.zip' -OutFile $z; New-Item -ItemType Directory -Force 'third_party' | Out-Null; if (Test-Path 'third_party\imgui') { Remove-Item -Recurse -Force 'third_party\imgui' }; Expand-Archive -LiteralPath $z -DestinationPath 'third_party' -Force; Rename-Item 'third_party\imgui-%IMVER%' 'imgui'; Remove-Item $z"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $z=Join-Path $env:TEMP 'imgui_dl.zip'; Invoke-WebRequest -UseBasicParsing 'https://github.com/ocornut/imgui/archive/refs/tags/v%IMVER%.zip' -OutFile $z; $h=(Get-FileHash -Algorithm SHA256 -LiteralPath $z).Hash; if ($h -ne '%IMGSHA%') { Remove-Item -LiteralPath $z -Force; throw ('ImGui checksum mismatch: got ' + $h + ', expected %IMGSHA%') }; New-Item -ItemType Directory -Force 'third_party' | Out-Null; if (Test-Path 'third_party\imgui') { Remove-Item -Recurse -Force 'third_party\imgui' }; Expand-Archive -LiteralPath $z -DestinationPath 'third_party' -Force; Rename-Item 'third_party\imgui-%IMVER%' 'imgui'; Remove-Item $z"
 if errorlevel 1 goto :imgui_fail
 if not exist "third_party\imgui\imgui.h" goto :imgui_fail
 exit /b 0
@@ -126,7 +132,7 @@ if errorlevel 2 exit /b 1
 :mingw_download
 if not exist "tools" mkdir "tools"
 echo Downloading MinGW-w64 (winlibs)...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $r=Invoke-RestMethod -UseBasicParsing -Headers @{'User-Agent'='build-bat'} 'https://api.github.com/repos/brechtsanders/winlibs_mingw/releases/latest'; $a=$r.assets | Where-Object { $_.name -match '^winlibs-x86_64-posix-seh-gcc-[0-9.]+-mingw-w64ucrt-[0-9.]+-r[0-9]+\.zip$' } | Select-Object -First 1; if (-not $a) { throw 'MinGW asset not found' }; Invoke-WebRequest -UseBasicParsing $a.browser_download_url -OutFile (Join-Path $env:TEMP 'build_mingw.zip')"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $z=Join-Path $env:TEMP 'build_mingw.zip'; $u='https://github.com/brechtsanders/winlibs_mingw/releases/download/%MINGW_TAG%/%MINGW_ZIP%'; Invoke-WebRequest -UseBasicParsing -Uri $u -OutFile $z; $h=(Get-FileHash -Algorithm SHA256 -LiteralPath $z).Hash; if ($h -ne '%MINGW_SHA%') { Remove-Item -LiteralPath $z -Force; throw ('MinGW checksum mismatch: got ' + $h + ', expected %MINGW_SHA%') }"
 if errorlevel 1 goto :mingw_fail
 echo Extracting (this takes a while)...
 tar -xf "%TEMP%\build_mingw.zip" -C "tools" >nul 2>nul

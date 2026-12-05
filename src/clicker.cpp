@@ -44,7 +44,7 @@ void ClickerThread()
         return u * m;
     };
 
-    // slow sine wobble on top of the gaussian noise, adding low-frequency variation to the interval distribution
+    // slow sine wobble on top of the gaussian noise so the delay drifts a bit over time
     double drift_phase    = rndf() * 6.283;
     double drift_speed    = 0.008 + rndf()*0.006;
     double drift_amp      = 0.012;
@@ -78,7 +78,7 @@ void ClickerThread()
         {
             double sigma = base_ms * (jpct / 100.0);
             double g     = gauss();
-            // soften the far tails instead of hard clamping, so the distribution keeps a smooth falloff
+            // ease off the far tails instead of hard clamping, keeps the curve smooth
             if (g >  2.5) g =  2.5 + (g -  2.5) * 0.2;
             if (g < -2.5) g = -2.5 + (g + 2.5) * 0.2;
             double interval = base_ms + g * sigma;
@@ -144,8 +144,8 @@ void ClickerThread()
             sec_start = now_tp;
         }
 
-        // Sleep() only has ~1ms resolution at best, which wrecks timing at 500+ cps.
-        // So this spins on QPC and only yields (Sleep(0)) while there's >0.5ms left.
+        // Sleep() is only good to about 1ms, which ruins timing past 500 cps. so spin
+        // on QPC and only yield with Sleep(0) while there's more than 0.5ms left.
         const long long target_tick = t0.QuadPart + base_ticks;
         LARGE_INTEGER tnow;
         do {

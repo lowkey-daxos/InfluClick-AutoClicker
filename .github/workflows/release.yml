@@ -1,6 +1,6 @@
 name: release
 
-# Push a tag like v2.0.0 and this builds the exe and publishes the zip that
+# Push a tag like v1.2.3 and this builds the exe and publishes the zip that
 # belongs with a release: InfluClick.exe, license, readme, notices and checksum.
 on:
   push:
@@ -15,6 +15,22 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check version matches the tag
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          $parts = $v.Split('.')
+          while ($parts.Count -lt 4) { $parts += '0' }
+          $fileVer = $parts -join ','
+          $rc = Get-Content src/app.rc -Raw
+          if ($rc -notmatch "FILEVERSION\s+$([regex]::Escape($fileVer))") {
+            throw "src/app.rc FILEVERSION does not match tag $v (expected $fileVer)"
+          }
+          $html = Get-Content docs/index.html -Raw
+          if ($html -notmatch [regex]::Escape("v$v")) {
+            throw "docs/index.html does not mention v$v"
+          }
 
       - name: Build
         shell: cmd
@@ -32,5 +48,7 @@ jobs:
           files: |
             dist/InfluClick-*-win64.zip
             build/Release/InfluClick.exe
+            LICENSE
+            THIRD_PARTY_NOTICES.txt
           fail_on_unmatched_files: true
           generate_release_notes: true

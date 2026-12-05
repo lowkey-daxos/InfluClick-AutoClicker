@@ -36,7 +36,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-2) ProggyClean font (ImGui's built-in default font)
+2) stb single-file libraries (embedded in Dear ImGui)
+-----------------------------------------------------
+stb_truetype, stb_rect_pack and stb_textedit, modified copies shipped
+with Dear ImGui. Public domain, by Sean Barrett / RAD Game Tools.
+https://github.com/nothings/stb
+
+
+3) ProggyClean font (ImGui's built-in default font)
 ---------------------------------------------------
 Embedded in Dear ImGui and used as a fallback when no system font is found.
 
@@ -45,7 +52,7 @@ Distributed under the MIT License (same terms as above).
 https://github.com/bluescan/proggyfonts
 
 
-3) Compiler runtime libraries (statically linked)
+4) Compiler runtime libraries (statically linked)
 -------------------------------------------------
 - MSVC build: Microsoft Visual C++ runtime (/MT), redistributable by the
   terms of the Visual Studio license.

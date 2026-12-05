@@ -16,7 +16,7 @@
 <body>
   <header>
     <div class="wrap header-inner">
-      <a class="brand" href="./">influclick <span>v2.0.0</span></a>
+      <a class="brand" href="./">influclick <span>v2.0.1</span></a>
       <nav aria-label="Main">
         <a href="#features">features</a>
         <a href="#start">how to use</a>
@@ -119,8 +119,8 @@
           <figcaption>100 cps</figcaption>
         </figure>
         <figure>
-          <img src="1000-cps.png" alt="External CPS test showing 1000 clicks per second" width="1351" height="867">
-          <figcaption>1000 cps</figcaption>
+          <img src="1000-cps.png" alt="External CPS test showing about 989 clicks per second at the 1000 CPS setting" width="1351" height="867">
+          <figcaption>1000 cps target (989 measured)</figcaption>
         </figure>
       </div>
     </section>
@@ -130,7 +130,8 @@
       <p>
         visual studio 2022+ with the <em>desktop development with c++</em> workload, or
         mingw-w64. the first build downloads dear imgui 1.91.9; if no compiler is found,
-        <code>build.bat</code> offers a portable mingw-w64.
+        <code>build.bat</code> offers a portable mingw-w64. both downloads are verified
+        against pinned sha-256 hashes.
       </p>
       <pre><code>git clone https://github.com/lowkey-daxos/InfluClick-AutoClicker.git
 cd InfluClick-AutoClicker
@@ -156,7 +157,7 @@ cmake --build build</code></pre>
   </main>
 
   <footer class="wrap">
-    <p>influclick · mit licence · made by <a href="https://github.com/lowkey-daxos">lowkey-daxos</a></p>
+    <p>influclick · <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker/blob/main/LICENSE">mit licence</a> · made by <a href="https://github.com/lowkey-daxos">lowkey-daxos</a></p>
     <p>no cookies, no analytics, no external fonts. <a href="https://github.com/lowkey-daxos/InfluClick-AutoClicker">source</a></p>
   </footer>
 </body>

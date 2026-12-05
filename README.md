@@ -6,7 +6,7 @@ and no driver.
 
 **Website:** https://lowkey-daxos.github.io/InfluClick-AutoClicker/
 
-**Download:** [latest release](https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest) · **Benchmarks:** [100 CPS](docs/100-cps.png) · [1000 CPS](docs/1000-cps.png)
+**Download:** [latest release](https://github.com/lowkey-daxos/InfluClick-AutoClicker/releases/latest) · **Benchmarks:** [100 CPS](docs/100-cps.png) · [1000 CPS target](docs/1000-cps.png)
 
 <img src="docs/app.png" alt="InfluClick main window" width="400">
 
@@ -44,9 +44,10 @@ exe and keeps no settings file.
 
 Windows 10/11 with Visual Studio 2022+ (*Desktop development with C++*) or MinGW-w64.
 Run **`build.bat`**; the first build downloads Dear ImGui 1.91.9, and if no compiler is
-found it offers to download a portable MinGW-w64. The result is `InfluClick.exe` in the
-project folder. `build.bat nopause` skips the final pause, `build.bat clean` removes the
-build output, and `build.bat clean all` also removes ImGui and MinGW.
+found it offers to download a portable MinGW-w64. Both downloads are checked against
+pinned SHA-256 hashes. The result is `InfluClick.exe` in the project folder.
+`build.bat nopause` skips the final pause, `build.bat clean` removes the build output,
+and `build.bat clean all` also removes ImGui and MinGW.
 
 Optional CMake build:
 
@@ -55,9 +56,9 @@ cmake -S . -B build -G Ninja
 cmake --build build
 ```
 
-Push a tag like `v2.0.0` and CI builds the exe and publishes
+Push a tag like `v1.2.3` and CI builds the exe and publishes
 `InfluClick-<version>-win64.zip` with the license, readme, notices and a SHA256
-checksum. Make the same zip locally with `./scripts/package-release.ps1 -Version 2.0.0`
+checksum. Make the same zip locally with `./scripts/package-release.ps1 -Version 1.2.3`
 after a build.
 
 ## Files
